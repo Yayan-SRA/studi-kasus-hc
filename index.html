@@ -164,7 +164,16 @@
       </div>
     </section>
 
-    <section class="section white" id="coba"><div class="container"><div class="section-head"><h2>Coba sendiri: apa yang terjadi pada seorang pelamar?</h2><p class="lead">Contoh lowongan dengan minimum 2 tahun pengalaman, wajib HRIS dan Data Analysis. Ubah profil pelamar dan lihat jalurnya.</p></div>
+    <section class="section" id="analisis"><div class="container"><div class="section-head"><h2>Akar masalah dan cara mengukurnya</h2><p class="lead">Disusun dari uraian studi kasus. Akar masalah masih dugaan dan perlu divalidasi bersama tim recruiter pada minggu pertama.</p></div>
+<div style="overflow-x:auto"><table class="an"><tr><th>Gejala</th><th>Dugaan akar masalah</th><th>Yang diukur (baseline)</th></tr>
+<tr><td>CV diperiksa satu per satu</td><td>Channel terpisah, format tidak seragam</td><td>Jumlah CV per lowongan dan menit per CV</td></tr>
+<tr><td>Kualifikasi dinilai manual</td><td>Syarat minimum belum terstruktur</td><td>Persentase pelamar yang tidak memenuhi syarat</td></tr>
+<tr><td>Undangan dan status psikotes dipantau manual</td><td>Belum adanya integrasi</td><td>Jeda lolos screening sampai undangan; persentase tes selesai</td></tr>
+<tr><td>Hasil dan undangan wawancara menunggu</td><td>Belum ada otomatisasi</td><td>Jeda hasil tes sampai undangan wawancara</td></tr></table></div>
+<h3 style="margin-top:28px">Kalkulator waktu screening CV</h3><p>Angka awal hanya contoh, bukan data Indoprima. Ganti dengan hasil pengukuran.</p>
+<div class="calc"><label>CV per bulan<input id="c1" type="number" min="0" value="500"></label><label>Menit per CV (manual)<input id="c2" type="number" min="0" value="5"></label><label>Menit per CV (setelah otomatisasi)<input id="c3" type="number" min="0" value="2"></label></div><div class="det" id="co" aria-live="polite"></div></div></section>
+<style>.an{width:100%;border-collapse:collapse;background:#fff;color:#172536;min-width:600px}.an th,.an td{border:1px solid #dbe4f3;padding:12px;text-align:left;vertical-align:top}.an th{background:#e8efff}.calc{display:flex;flex-wrap:wrap;gap:14px}.calc input{display:block;padding:10px;border:1px solid #b8c6e0;border-radius:8px;width:220px}</style>
+<section class="section white" id="coba"><div class="container"><div class="section-head"><h2>Coba sendiri: apa yang terjadi pada seorang pelamar?</h2><p class="lead">Contoh lowongan dengan minimum 2 tahun pengalaman, wajib HRIS dan Data Analysis. Ubah profil pelamar dan lihat jalurnya.</p></div>
 <div class="sim"><div><label>Pengalaman: <b id="sY">1</b> tahun<input type="range" id="sExp" min="0" max="8" value="1"></label><button aria-pressed="true">HRIS</button><button aria-pressed="false">Data Analysis</button></div><div><ol id="sPath" aria-live="polite"></ol><a class="btn btn-primary" id="go" href="prototype.html">Lanjutkan pelamar ini di prototype</a></div></div></div></section>
 <style>.sim{display:grid;grid-template-columns:1fr 1.3fr;gap:28px}.sim input{width:100%;margin:10px 0 18px}.sim button{padding:10px 16px;margin:0 8px 8px 0;border:2px solid #2563eb;border-radius:99px;background:#fff;color:#2563eb;font-weight:700;cursor:pointer}.sim button[aria-pressed=true]{background:#2563eb;color:#fff}.sim ol{list-style:none;padding:0;margin:0}.sim li{padding:12px 16px;border-left:4px solid #15803d;background:#eaf7ef;margin-bottom:8px}.sim li.w{border-color:#a16207;background:#fff7e6}@media(max-width:700px){.sim{grid-template-columns:1fr}}.nav a.on{color:#2563eb}#bar{position:fixed;top:0;left:0;height:3px;background:#f59e0b;z-index:99}</style>
 <section class="section" id="workflow">
@@ -194,9 +203,9 @@
           <div class="arch-db"><b>Centralized Candidate Database</b><span>Candidate profile · CV · Assessment result · Recruitment history · Consent · Audit trail</span></div>
         </div>
         <div class="table-wrap" style="margin-top:20px"><table><thead><tr><th>Komponen</th><th>Contoh teknologi</th><th>Fungsi</th></tr></thead><tbody>
-          <tr><td><strong>ATS / Recruitment System</strong></td><td>Dibangun dengan Laravel; alternatif: sewa ATS seperti Zoho Recruit</td><td>Pengelolaan lowongan, kandidat, dan pipeline.</td></tr>
-          <tr><td><strong>CV Parsing</strong></td><td>Affinda atau layanan parser sejenis</td><td>Ekstraksi informasi CV menjadi data terstruktur.</td></tr>
-          <tr><td><strong>Assessment</strong></td><td>SHL atau penyedia assessment profesional</td><td>Pelaksanaan dan pengelolaan hasil psikotes.</td></tr>
+          <tr><td><strong>ATS / Recruitment System</strong></td><td>Dibangun dengan Laravel; alternatif: ATS siap pakai, dipilih setelah perbandingan vendor</td><td>Pengelolaan lowongan, kandidat, dan pipeline.</td></tr>
+          <tr><td><strong>CV Parsing</strong></td><td>Layanan pembacaan CV (Python atau vendor)</td><td>Ekstraksi informasi CV menjadi data terstruktur.</td></tr>
+          <tr><td><strong>Assessment</strong></td><td>Alat psikotes yang sudah dipakai perusahaan atau vendor terpilih</td><td>Pelaksanaan dan pengelolaan hasil psikotes.</td></tr>
           <tr><td><strong>Communication</strong></td><td>Microsoft 365 / SMTP dan WhatsApp Business Platform</td><td>Undangan, reminder, dan notifikasi kandidat.</td></tr>
           <tr><td><strong>Analytics</strong></td><td>Microsoft Power BI</td><td>Dashboard monitoring dan analisis rekrutmen.</td></tr>
           <tr><td><strong>Integration</strong></td><td>API, webhook, workflow automation</td><td>Menghubungkan data dan memicu proses otomatis.</td></tr>
@@ -270,11 +279,6 @@
         <ol class="sources">
           <li><a href="https://www.cipd.org/en/knowledge/factsheets/selection-factsheet/" target="_blank" rel="noopener">CIPD – Selection methods</a>. Panduan umum mengenai metode seleksi kandidat.</li>
           <li><a href="https://www.apa.org/ed/accreditation/personnel-selection-procedures.pdf" target="_blank" rel="noopener">Society for Industrial and Organizational Psychology – Principles for the Validation and Use of Personnel Selection Procedures</a>. Referensi validitas dan penggunaan prosedur seleksi.</li>
-          <li><a href="https://www.shl.com/" target="_blank" rel="noopener">SHL</a>. Referensi penyedia talent assessment dan psikometri.</li>
-          <li><a href="https://www.zoho.com/recruit/" target="_blank" rel="noopener">Zoho Recruit</a>. Referensi solusi applicant tracking dan recruitment management.</li>
-          <li><a href="https://www.affinda.com/" target="_blank" rel="noopener">Affinda</a>. Referensi teknologi document dan resume parsing.</li>
-          <li><a href="https://business.whatsapp.com/" target="_blank" rel="noopener">WhatsApp Business Platform</a>. Referensi kanal komunikasi bisnis melalui WhatsApp.</li>
-          <li><a href="https://www.microsoft.com/en-us/power-platform/products/power-bi" target="_blank" rel="noopener">Microsoft Power BI</a>. Referensi business intelligence dan dashboard.</li>
           <li><a href="https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022" target="_blank" rel="noopener">Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi</a>.</li>
         </ol>
         <p class="note">Dokumen studi kasus HC Digitalization Indoprima Group menjadi dasar identifikasi kebutuhan dan ruang lingkup solusi. Referensi eksternal digunakan sebagai bahan pengembangan konsep dan perlu diverifikasi kembali pada tahap pemilihan vendor.</p>
@@ -296,5 +300,8 @@ addEventListener('scroll',()=>{const h=document.documentElement;g('bar').style.w
 const F=[['Buka lowongan','Unit bisnis mengajukan; HC menyetujui dan mengisi syarat minimum.'],['Lamar','Pelamar unggah CV, memeriksa hasil bacaan, lalu mengirim.'],['Matching','Sistem mengecek syarat wajib. Yang belum sesuai dicek ke lowongan lain atau masuk talent pool.'],['Psikotes','Undangan email dan WhatsApp otomatis; recruiter memantau status.'],['Evaluasi','Assessor meninjau hasil, lalu meloloskan.'],['Wawancara','Recruiter menerima notifikasi, menjadwalkan, kandidat mengonfirmasi.']];
 const st=document.getElementById('st'),pick=i=>{[...st.children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i));document.getElementById('dt').textContent=F[i][1]};
 F.forEach((f,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+f[0];b.onclick=()=>pick(i);st.append(b)});pick(0);
+</script><script>
+const cv=i=>Math.max(0,+document.getElementById('c'+i).value||0),calc=()=>{const m=cv(1)*cv(2)/60,n=cv(1)*cv(3)/60;document.getElementById('co').textContent='Manual '+m.toFixed(1)+' jam, setelah otomatisasi '+n.toFixed(1)+' jam. Selisih '+(m-n).toFixed(1)+' jam per bulan.'};
+document.querySelectorAll('.calc input').forEach(e=>e.oninput=calc);calc();
 </script></body>
 </html>
