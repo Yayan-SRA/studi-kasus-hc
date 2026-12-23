@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Proposal digitalisasi proses rekrutmen Indoprima Group melalui Integrated Recruitment Management System." />
+  <title>Recruitment Process Automation | Indoprima Group</title>
+  <style>
+    :root{
+      --navy:#10243a;--navy2:#183653;--blue:#2563eb;--blue2:#eaf1ff;--teal:#0f766e;
+      --ink:#172536;--muted:#64748b;--line:#e2e8f0;--paper:#ffffff;--bg:#f4f7fb;
+      --green:#15803d;--greenbg:#eaf7ef;--amber:#a16207;--amberbg:#fff7e6;
+      --shadow:0 14px 40px rgba(15,35,60,.08);--radius:18px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none} button{font:inherit}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .topbar-inner{max-width:1180px;margin:auto;padding:0 26px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.03em;color:var(--navy)}
+    .brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#0f766e);display:grid;place-items:center;color:white;font-size:15px;font-weight:900}
+    .nav{display:flex;gap:20px;align-items:center;color:#526276;font-size:12px;font-weight:650}
+    .nav a:hover{color:var(--blue)}.nav .nav-cta{background:var(--navy);color:white;padding:9px 14px;border-radius:10px}
+    .container{max-width:1180px;margin:auto;padding:0 26px}
+    .hero{background:radial-gradient(circle at 82% 18%,rgba(59,130,246,.25),transparent 28%),linear-gradient(125deg,#0b1c30 0%,#153756 65%,#125d68 120%);color:#fff;padding:86px 0 72px;overflow:hidden;position:relative}
+    .hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-110px;bottom:-260px;box-shadow:0 0 0 42px rgba(255,255,255,.025),0 0 0 84px rgba(255,255,255,.02)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:800;color:#9ec5ff}
+    .eyebrow:before{content:"";width:22px;height:2px;background:#60a5fa}
+    h1{font-size:clamp(38px,5.3vw,66px);line-height:1.05;letter-spacing:-.055em;max-width:850px;margin:22px 0 20px}
+    .hero p{max-width:720px;color:#d3e0ef;font-size:17px;line-height:1.8;margin:0}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:11px;padding:12px 17px;font-weight:750;font-size:13px;border:1px solid transparent;transition:.2s}
+    .btn-primary{background:#fff;color:var(--navy)}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px #07182b55}
+    .btn-outline{border-color:#ffffff55;color:white;background:#ffffff0c}.btn-outline:hover{background:#ffffff1a}
+    .hero-meta{display:flex;gap:25px;flex-wrap:wrap;margin-top:45px;color:#b9cadd;font-size:12px}
+    .hero-meta strong{display:block;color:white;font-size:13px;margin-bottom:2px}
+    .section{padding:76px 0}.section.white{background:white}.section-head{max-width:760px;margin-bottom:32px}
+    .kicker{color:var(--blue);font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+    h2{font-size:clamp(27px,3vw,38px);line-height:1.17;letter-spacing:-.04em;color:var(--navy);margin:10px 0 13px}
+    .lead{font-size:16px;color:var(--muted);margin:0;line-height:1.8}
+    .grid{display:grid;gap:17px}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 5px 20px rgba(15,35,60,.025)}
+    .card.soft{background:#f8faff}.card h3{font-size:16px;color:var(--navy);margin:10px 0 7px;letter-spacing:-.02em}.card p{font-size:13px;color:var(--muted);margin:0;line-height:1.7}
+    .icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--blue2);color:var(--blue);font-size:19px;font-weight:800}
+    .problem-num{font-size:12px;color:#8aa0b8;font-weight:800;letter-spacing:.08em}
+    .callout{border-left:3px solid var(--blue);background:#f1f6ff;padding:17px 20px;border-radius:0 12px 12px 0;color:#29425e;font-size:14px;margin-top:20px}
+    .pill{display:inline-flex;padding:5px 9px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--blue2);color:var(--blue)}
+    .pill.green{background:var(--greenbg);color:var(--green)}.pill.amber{background:var(--amberbg);color:var(--amber)}
+    .process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:step}
+    .process-step{position:relative;border:1px solid var(--line);background:#fff;border-radius:15px;padding:20px 17px;min-height:166px}
+    .process-step:before{counter-increment:step;content:"0" counter(step);font-size:11px;color:var(--blue);font-weight:900;letter-spacing:.1em}
+    .process-step h3{font-size:14px;margin:12px 0 6px;color:var(--navy)}.process-step p{font-size:12px;color:var(--muted);margin:0}
+    .flow-wrap{background:#f8fafc;border:1px solid var(--line);border-radius:20px;padding:24px}
+    .flow-node{background:white;border:1px solid #dbe5f0;border-radius:13px;padding:14px 16px;text-align:center;box-shadow:0 4px 12px rgba(15,35,60,.03)}
+    .flow-node strong{display:block;font-size:13px;color:var(--navy)}.flow-node small{font-size:11px;color:var(--muted)}
+    .flow-arrow{text-align:center;color:#8aa0b8;font-size:22px;line-height:1.4}
+    .flow-split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .flow-node.qualified{background:var(--greenbg);border-color:#c9ead4}.flow-node.potential{background:var(--amberbg);border-color:#f4dfb2}
+    .module{display:grid;grid-template-columns:62px 1fr;gap:18px;padding:24px 0;border-bottom:1px solid var(--line)}.module:last-child{border:0}
+    .module-number{width:48px;height:48px;background:var(--navy);color:#fff;border-radius:14px;display:grid;place-items:center;font-weight:850}
+    .module h3{margin:0 0 7px;color:var(--navy);font-size:18px}.module p{margin:0 0 12px;color:var(--muted);font-size:13px}
+    .tags{display:flex;flex-wrap:wrap;gap:7px}.tag{font-size:11px;color:#41546b;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:7px;padding:5px 8px}
+    table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;color:#526276;font-size:11px;text-transform:uppercase;letter-spacing:.06em;background:#f8fafc}td,th{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}td{color:#405167}td strong{color:var(--navy)}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:white}
+    .architecture{background:var(--navy);color:white;border-radius:20px;padding:28px}.architecture h3{color:white;margin:0 0 7px}.architecture p{color:#b9cadd;font-size:12px;margin:0}
+    .arch-top{background:#234767;border:1px solid #42617e;border-radius:12px;text-align:center;padding:16px;margin-bottom:12px}
+    .arch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.arch-item{border:1px solid #42617e;background:#183752;border-radius:11px;padding:14px;text-align:center}.arch-item b{display:block;font-size:12px}.arch-item span{font-size:10px;color:#b9cadd}
+    .arch-db{background:#0f766e;border-radius:12px;padding:16px;text-align:center;margin-top:12px}.arch-db b{display:block}.arch-db span{font-size:11px;color:#d5f5ef}
+    .roadmap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.roadmap-item{border-top:3px solid var(--blue);background:#fff;border-radius:0 0 13px 13px;padding:17px 14px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .roadmap-item .phase{font-size:10px;color:var(--blue);font-weight:900;text-transform:uppercase;letter-spacing:.08em}.roadmap-item h3{font-size:13px;color:var(--navy);margin:8px 0}.roadmap-item p{font-size:11px;color:var(--muted);margin:0}
+    .kpi{padding:19px;border:1px solid var(--line);border-radius:14px;background:white}.kpi strong{display:block;font-size:23px;color:var(--navy);letter-spacing:-.04em}.kpi span{font-size:11px;color:var(--muted)}
+    .governance{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.governance .card{padding:18px}
+    .prototype-banner{background:linear-gradient(120deg,#122b45,#155b68);border-radius:22px;padding:34px;color:white;display:flex;align-items:center;justify-content:space-between;gap:24px}.prototype-banner h2{color:white;margin:8px 0}.prototype-banner p{color:#c5d7e6;margin:0;max-width:620px;font-size:13px}
+    .sources{font-size:12px;color:var(--muted)}.sources li{margin:8px 0}.sources a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+    footer{background:#0b1c30;color:#aebfd0;padding:28px 0;font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .note{font-size:11px;color:#7a8ca1;margin-top:12px}
+    @media(max-width:900px){.nav{display:none}.grid-4{grid-template-columns:repeat(2,1fr)}.process{grid-template-columns:repeat(2,1fr)}.roadmap{grid-template-columns:repeat(2,1fr)}.arch-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:620px){.container{padding:0 18px}.topbar-inner{padding:0 18px}.hero{padding:62px 0 54px}.hero p{font-size:15px}.section{padding:56px 0}.grid-2,.grid-3,.grid-4,.governance{grid-template-columns:1fr}.process{grid-template-columns:1fr 1fr}.process-step{min-height:145px;padding:15px 12px}.module{grid-template-columns:42px 1fr;gap:12px}.module-number{width:38px;height:38px;border-radius:11px}.prototype-banner{display:block;padding:25px}.prototype-banner .btn{margin-top:20px}.roadmap{grid-template-columns:1fr}.flow-wrap{padding:15px}.flow-split{grid-template-columns:1fr}.hero-meta{gap:15px}}
+    @media print{.topbar,.hero-actions,.prototype-banner .btn{display:none!important}body{background:white}.hero{padding:45px 0;background:#153756!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.section{padding:38px 0;break-inside:avoid}.card,.flow-wrap,.architecture{break-inside:avoid;box-shadow:none}.container{max-width:none;padding:0 12mm}a{color:inherit}}
+  </style>
+<style>@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');body,button,input,select,textarea{font-family:'Plus Jakarta Sans',system-ui,sans-serif}button,.btn{transition:transform .15s,box-shadow .15s}button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px #2563eb33}:focus-visible{outline:3px solid #f59e0b}.hero{background:radial-gradient(circle at 85% 15%,#7c3aed88,transparent 45%),linear-gradient(135deg,#0b1f3a,#1d4ed8)!important}
+.by{display:inline-block;margin-top:18px;padding:10px 16px;border-radius:12px;background:#fff;color:#0b1f3a;font-weight:800}.by a{color:#1d4ed8}
+.steps{display:flex;flex-wrap:wrap;gap:8px}.steps button{border:0;border-radius:99px;padding:11px 16px;background:#e8efff;color:#1d4ed8;font-weight:700;cursor:pointer}.steps button[aria-pressed=true]{background:#1d4ed8;color:#fff}
+.det{margin:14px 0 30px;padding:20px;border-radius:16px;background:#0b1f3a;color:#fff;min-height:70px}.four{display:grid;grid-template-columns:1fr 1fr;gap:14px}.four>div{padding:18px;border:1px solid #dbe4f3;border-radius:16px;background:#fff;color:#172536}@media(max-width:700px){.four{grid-template-columns:1fr}}</style></head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top"><span class="brand-mark">IP</span><span>HC DIGITALIZATION <small style="display:block;font-size:9px;color:#718096;font-weight:700;letter-spacing:.12em">SOLUTION PROPOSAL</small></span></a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="#overview">Overview</a><a href="#solution">Solution</a><a href="#workflow">Workflow</a><a href="#technology">Technology</a><a href="#roadmap">Roadmap</a><a class="nav-cta" href="#prototype">Live Prototype ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">HC Digitalization · Business Case Proposal</div>
+        <h1>Recruitment Process Automation <span style="color:#8fc5ff">& Candidate Management System</span></h1>
+        <p>Rancangan digitalisasi proses rekrutmen Indoprima Group melalui sistem terintegrasi untuk mengelola kandidat, mengotomatisasi tahapan seleksi, dan mendukung keputusan Human Capital berbasis data.</p>
+        <div class="by">Disusun oleh Sofyan Rizki Afandy, S.Kom. · <a href="https://yayan-sra.github.io/Portofolio-Sofyan/">Portofolio</a></div>
+<div class="hero-actions">
+          <a class="btn btn-primary" href="#coba">Coba simulasi <span>↓</span></a>
+          <a class="btn btn-outline" href="#prototype">Lihat Rencana Prototype <span>↗</span></a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>01 · Integrate</strong>Satukan data kandidat</div>
+          <div><strong>02 · Automate</strong>Kurangi pekerjaan berulang</div>
+          <div><strong>03 · Empower</strong>Dukung keputusan HC</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-head"><div class="kicker">01 / Executive overview</div><h2>Dari proses administratif menuju rekrutmen yang terintegrasi</h2><p class="lead">Kebutuhan rekrutmen lintas unit bisnis dengan posisi dan kualifikasi yang beragam membutuhkan proses yang konsisten, terukur, dan mudah dipantau. Solusi yang diusulkan menghubungkan seluruh tahapan rekrutmen dalam satu alur digital.</p></div>
+        <div class="grid grid-3">
+          <article class="card"><div class="icon">⇄</div><h3>Integrated Process</h3><p>Menghubungkan penerimaan CV, screening, psikotes, evaluasi, hingga undangan wawancara.</p></article>
+          <article class="card"><div class="icon">⚙</div><h3>Workflow Automation</h3><p>Mengotomatisasi aktivitas administratif dan notifikasi berdasarkan status serta aturan proses.</p></article>
+          <article class="card"><div class="icon">▥</div><h3>Data-driven HC</h3><p>Menyediakan data dan indikator untuk memantau pipeline, efektivitas channel, serta waktu rekrutmen.</p></article>
+        </div>
+        <div class="callout"><strong>Gagasan utama:</strong> membangun Integrated Recruitment Management System sebagai pusat pengelolaan kandidat dan orkestrasi proses rekrutmen untuk seluruh unit bisnis.</div>
+      </div>
+    </section>
+
+    <section class="section white" id="problem">
+      <div class="container">
+        <div class="section-head"><div class="kicker">02 / Problem analysis</div><h2>Titik permasalahan pada proses saat ini</h2><p class="lead">Berdasarkan studi kasus, beberapa tahapan masih membutuhkan pengumpulan data, pemeriksaan, komunikasi, dan pemantauan secara manual.</p></div>
+        <div class="grid grid-3">
+          <article class="card"><div class="problem-num">ISSUE 01</div><h3>CV tersebar di berbagai channel</h3><p>Recruiter perlu mengumpulkan dan memeriksa CV dari beberapa sumber, sehingga data kandidat berpotensi terpisah.</p></article>
+          <article class="card"><div class="problem-num">ISSUE 02</div><h3>Screening membutuhkan waktu</h3><p>Pencocokan pengalaman dan kualifikasi kandidat dengan kebutuhan posisi masih dilakukan secara manual.</p></article>
+          <article class="card"><div class="problem-num">ISSUE 03</div><h3>Undangan psikotes manual</h3><p>Pengiriman undangan melalui email membutuhkan koordinasi dan aktivitas berulang dari recruiter.</p></article>
+          <article class="card"><div class="problem-num">ISSUE 04</div><h3>Status tes sulit dipantau</h3><p>Recruiter perlu memantau kandidat yang belum memulai, sedang mengerjakan, atau telah menyelesaikan tes.</p></article>
+          <article class="card"><div class="problem-num">ISSUE 05</div><h3>Evaluasi hasil belum terpusat</h3><p>Hasil psikotes perlu dikelola dan diperiksa agar dapat digunakan sebagai bahan evaluasi seleksi.</p></article>
+          <article class="card"><div class="problem-num">ISSUE 06</div><h3>Koordinasi wawancara</h3><p>Undangan wawancara kepada kandidat yang memenuhi kriteria masih memerlukan proses pengiriman dan pemantauan.</p></article>
+        </div>
+        <p class="note">Catatan: analisis ini merangkum kondisi yang disebutkan dalam dokumen studi kasus, bukan hasil audit proses internal Indoprima Group.</p>
+      </div>
+    </section>
+
+    <section class="section" id="solution">
+      <div class="container">
+        <div class="section-head"><div class="kicker">03 / Proposed solution</div><h2>Empat modul utama dalam satu ekosistem</h2><p class="lead">Sistem dirancang modular agar dapat diterapkan bertahap, namun tetap terhubung melalui database kandidat dan workflow terpusat.</p></div>
+        <div class="module"><div class="module-number">01</div><div><h3>Automated CV Screening & Candidate Matching</h3><p>Mengumpulkan CV dari berbagai channel, mengekstrak data menjadi profil terstruktur, lalu mencocokkannya dengan syarat minimum yang diisi HC saat membuka lowongan. Pelamar memeriksa hasil pembacaan CV sebelum mengirim lamaran. Yang belum memenuhi tetap bisa melamar dan, bila setuju, masuk talent pool.</p><div class="tags"><span class="tag">Multi-channel intake</span><span class="tag">CV parsing</span><span class="tag">Profile verification</span><span class="tag">Skill matching</span><span class="tag">Talent pool</span></div></div></div>
+        <div class="module"><div class="module-number">02</div><div><h3>Psychological Test Management</h3><p>Mengirim undangan psikotes melalui email dan WhatsApp, menyediakan tautan tes, serta memantau status pengerjaan dan reminder.</p><div class="tags"><span class="tag">Automated invitation</span><span class="tag">Unique test link</span><span class="tag">Status monitoring</span><span class="tag">Automated reminder</span></div></div></div>
+        <div class="module"><div class="module-number">03</div><div><h3>Result Processing & Evaluation</h3><p>Mengintegrasikan hasil assessment, mengelompokkan indikator sesuai jenis tes, dan menyajikan ringkasan untuk membantu evaluasi recruiter atau assessor.</p><div class="tags"><span class="tag">Result integration</span><span class="tag">Scoring rules</span><span class="tag">Assessor review</span><span class="tag">Evaluation history</span></div></div></div>
+        <div class="module"><div class="module-number">04</div><div><h3>Interview Invitation & Scheduling</h3><p>Memberikan notifikasi kepada recruiter ketika kandidat memenuhi kriteria tahapan seleksi, kemudian membantu pengiriman undangan dan pencatatan konfirmasi.</p><div class="tags"><span class="tag">Recruiter notification</span><span class="tag">Interview scheduling</span><span class="tag">Email & WhatsApp</span><span class="tag">Attendance confirmation</span></div></div></div>
+      </div>
+    </section>
+
+    <section class="section white" id="matching">
+      <div class="container">
+        <div class="section-head"><div class="kicker">04 / Candidate intelligence</div><h2>Candidate matching: otomatis, tetapi tetap terkontrol</h2><p class="lead">Kriteria lowongan perlu dibedakan antara persyaratan wajib dan persyaratan tambahan agar sistem tidak menolak kandidat potensial hanya karena satu keyword tidak ditemukan.</p></div>
+        <div class="grid grid-2">
+          <article class="card soft"><span class="pill">Mandatory requirements</span><h3>Persyaratan minimum</h3><p>Persyaratan yang benar-benar dibutuhkan untuk menjalankan pekerjaan, misalnya sertifikasi wajib, kompetensi inti, atau pengalaman minimum yang relevan.</p></article>
+          <article class="card soft"><span class="pill green">Preferred requirements</span><h3>Nilai tambah</h3><p>Kompetensi tambahan yang meningkatkan kecocokan, tetapi tidak selalu menjadi alasan untuk menggugurkan kandidat.</p></article>
+        </div>
+        <div class="grid grid-2" style="margin-top:17px">
+          <article class="card"><span class="pill green">Qualified candidate</span><h3>Masuk ke proses seleksi</h3><p>Kandidat memenuhi persyaratan wajib berdasarkan data yang terbaca dan dapat dilanjutkan ke tahapan seleksi berikutnya setelah validasi recruiter.</p></article>
+          <article class="card"><span class="pill amber">Potential candidate</span><h3>Masuk talent pool</h3><p>Kandidat belum memenuhi persyaratan posisi saat ini, tetapi dapat dipertimbangkan untuk lowongan lain jika relevan dan penggunaan datanya telah disetujui.</p></article>
+        </div>
+        <div class="callout"><strong>Prinsip desain:</strong> sistem memberikan rekomendasi dan alasan kecocokan, bukan mengambil keputusan final secara otomatis. Recruiter tetap dapat memeriksa hasil parsing, konteks pengalaman, dan kandidat yang perlu ditinjau ulang.</div>
+      </div>
+    </section>
+
+    <section class="section white" id="coba"><div class="container"><div class="section-head"><h2>Coba sendiri: apa yang terjadi pada seorang pelamar?</h2><p class="lead">Contoh lowongan dengan minimum 2 tahun pengalaman, wajib HRIS dan Data Analysis. Ubah profil pelamar dan lihat jalurnya.</p></div>
+<div class="sim"><div><label>Pengalaman: <b id="sY">1</b> tahun<input type="range" id="sExp" min="0" max="8" value="1"></label><button aria-pressed="true">HRIS</button><button aria-pressed="false">Data Analysis</button></div><div><ol id="sPath" aria-live="polite"></ol><a class="btn btn-primary" id="go" href="prototype.html">Lanjutkan pelamar ini di prototype</a></div></div></div></section>
+<style>.sim{display:grid;grid-template-columns:1fr 1.3fr;gap:28px}.sim input{width:100%;margin:10px 0 18px}.sim button{padding:10px 16px;margin:0 8px 8px 0;border:2px solid #2563eb;border-radius:99px;background:#fff;color:#2563eb;font-weight:700;cursor:pointer}.sim button[aria-pressed=true]{background:#2563eb;color:#fff}.sim ol{list-style:none;padding:0;margin:0}.sim li{padding:12px 16px;border-left:4px solid #15803d;background:#eaf7ef;margin-bottom:8px}.sim li.w{border-color:#a16207;background:#fff7e6}@media(max-width:700px){.sim{grid-template-columns:1fr}}.nav a.on{color:#2563eb}#bar{position:fixed;top:0;left:0;height:3px;background:#f59e0b;z-index:99}</style>
+<section class="section" id="workflow">
+      <div class="container">
+        <div class="section-head"><div class="kicker">05 / Process transformation</div><h2>Perubahan alur sebelum dan sesudah digitalisasi</h2><p class="lead">Fokus transformasi adalah mengurangi pekerjaan administratif berulang, memperjelas status setiap kandidat, dan memastikan data mengalir antar tahapan.</p></div>
+        <div class="grid grid-2">
+          <div class="card"><span class="pill amber">Before</span><h3 style="margin-bottom:15px">Proses saat ini</h3><div class="process" style="grid-template-columns:1fr 1fr">
+            <div class="process-step"><h3>Terima CV</h3><p>CV berasal dari berbagai channel.</p></div><div class="process-step"><h3>Screening manual</h3><p>Recruiter memeriksa dan mencocokkan CV.</p></div><div class="process-step"><h3>Undang psikotes</h3><p>Pengiriman undangan dilakukan manual.</p></div><div class="process-step"><h3>Monitor & evaluasi</h3><p>Status dan hasil tes diperiksa.</p></div><div class="process-step" style="grid-column:1/-1"><h3>Undang wawancara</h3><p>Recruiter menghubungi kandidat yang memenuhi kriteria.</p></div>
+          </div></div>
+          <div class="card"><span class="pill green">After</span><h3 style="margin-bottom:15px">Proses yang diusulkan</h3>
+            <div class="flow-wrap"><div class="flow-node"><strong>Multi-channel candidate sourcing</strong><small>Job portal · Referral · Email · Career page</small></div><div class="flow-arrow">↓</div><div class="flow-node"><strong>CV parsing & centralized profile</strong><small>Ekstraksi data dan verifikasi kandidat</small></div><div class="flow-arrow">↓</div><div class="flow-node"><strong>Automated candidate matching</strong><small>Mandatory + preferred requirements</small></div><div class="flow-arrow">↓</div><div class="flow-split"><div class="flow-node qualified"><strong>Qualified</strong><small>Seleksi berikutnya</small></div><div class="flow-node potential"><strong>Potential</strong><small>Talent pool</small></div></div><div class="flow-arrow">↓</div><div class="flow-node"><strong>Psychological test</strong><small>Invitation · Reminder · Monitoring</small></div><div class="flow-arrow">↓</div><div class="flow-node"><strong>Result evaluation</strong><small>Scoring · Assessor review</small></div><div class="flow-arrow">↓</div><div class="flow-node"><strong>Recruiter validation & interview invitation</strong><small>Notifikasi · Penjadwalan · Konfirmasi</small></div></div>
+          </div>
+        </div>
+        <div class="callout">Recruiter tetap menjadi pengambil keputusan. Otomatisasi diarahkan pada pengumpulan data, pencocokan awal, pengiriman komunikasi, monitoring, dan penyajian informasi.</div>
+      </div>
+    </section>
+
+    <section class="section white" id="technology">
+      <div class="container">
+        <div class="section-head"><div class="kicker">06 / Technology architecture</div><h2>Arsitektur teknologi yang modular dan terintegrasi</h2><p class="lead">Pendekatan yang disarankan adalah membangun modul inti rekrutmen (fungsi ATS), lalu mengintegrasikan layanan parsing CV, assessment, komunikasi, dan analitik melalui API atau workflow automation.</p></div>
+        <div class="architecture">
+          <div class="arch-top"><h3>User Interface & Access Layer</h3><p>Candidate Portal · Recruiter Dashboard · HC Administrator · Business Unit User</p></div>
+          <div class="flow-arrow" style="color:#9bb7ce">↕</div>
+          <div class="arch-top"><h3>Core Recruitment Management System (ATS)</h3><p>Job Management · Candidate Profile · Recruitment Pipeline · Screening Rules · Activity Log</p></div>
+          <div class="flow-arrow" style="color:#9bb7ce">↕ API / Workflow Integration ↕</div>
+          <div class="arch-grid"><div class="arch-item"><b>CV Parser & Matching</b><span>AI / rule-based engine</span></div><div class="arch-item"><b>Assessment Platform</b><span>Psychological test</span></div><div class="arch-item"><b>Communication</b><span>Email & WhatsApp API</span></div><div class="arch-item"><b>Analytics</b><span>BI & reporting</span></div></div>
+          <div class="arch-db"><b>Centralized Candidate Database</b><span>Candidate profile · CV · Assessment result · Recruitment history · Consent · Audit trail</span></div>
+        </div>
+        <div class="table-wrap" style="margin-top:20px"><table><thead><tr><th>Komponen</th><th>Contoh teknologi</th><th>Fungsi</th></tr></thead><tbody>
+          <tr><td><strong>ATS / Recruitment System</strong></td><td>Dibangun dengan Laravel; alternatif: sewa ATS seperti Zoho Recruit</td><td>Pengelolaan lowongan, kandidat, dan pipeline.</td></tr>
+          <tr><td><strong>CV Parsing</strong></td><td>Affinda atau layanan parser sejenis</td><td>Ekstraksi informasi CV menjadi data terstruktur.</td></tr>
+          <tr><td><strong>Assessment</strong></td><td>SHL atau penyedia assessment profesional</td><td>Pelaksanaan dan pengelolaan hasil psikotes.</td></tr>
+          <tr><td><strong>Communication</strong></td><td>Microsoft 365 / SMTP dan WhatsApp Business Platform</td><td>Undangan, reminder, dan notifikasi kandidat.</td></tr>
+          <tr><td><strong>Analytics</strong></td><td>Microsoft Power BI</td><td>Dashboard monitoring dan analisis rekrutmen.</td></tr>
+          <tr><td><strong>Integration</strong></td><td>API, webhook, workflow automation</td><td>Menghubungkan data dan memicu proses otomatis.</td></tr>
+        </tbody></table></div>
+        <p class="note">Platform di atas adalah kandidat teknologi untuk evaluasi, bukan keputusan pengadaan. Pemilihan akhir perlu melalui fit-gap analysis, proof of concept, evaluasi API, keamanan, biaya, dan kompatibilitas sistem yang sudah dimiliki perusahaan.</p>
+      </div>
+    </section>
+
+    <section class="section" id="governance">
+      <div class="container">
+        <div class="section-head"><div class="kicker">07 / Governance & controls</div><h2>Otomatisasi harus disertai tata kelola</h2><p class="lead">Karena sistem mengelola data pribadi dan informasi assessment, aspek keamanan, fairness, serta kontrol manusia harus dirancang sejak awal.</p></div>
+        <div class="governance">
+          <article class="card"><div class="icon">⌑</div><h3>Data privacy</h3><p>Persetujuan dan pemberitahuan tujuan pemrosesan, retensi data, pembaruan, serta penghapusan sesuai kebijakan dan ketentuan yang berlaku.</p></article>
+          <article class="card"><div class="icon">◈</div><h3>Access control</h3><p>Hak akses berbasis peran dan unit bisnis, pembatasan akses hasil assessment, serta pencatatan aktivitas pengguna.</p></article>
+          <article class="card"><div class="icon">✓</div><h3>Human oversight</h3><p>Recruiter atau assessor memvalidasi hasil parsing, rekomendasi matching, interpretasi psikotes, dan keputusan seleksi.</p></article>
+        </div>
+        <div class="callout"><strong>Catatan kepatuhan:</strong> rancangan perlu memperhatikan UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi, termasuk transparansi tujuan pemrosesan, pengelolaan persetujuan jika digunakan sebagai dasar pemrosesan, dan hak subjek data terkait keputusan otomatis sesuai ketentuan yang berlaku.</div>
+      </div>
+    </section>
+
+    <section class="section" id="indoprima"><div class="container"><div class="section-head"><h2>Penerapan di Indoprima Group</h2><p class="lead">Klik tiap tahap untuk melihat siapa melakukan apa. Angka batas waktu adalah usulan awal.</p></div>
+<div class="steps" id="st"></div><div class="det" id="dt" aria-live="polite"></div>
+<div class="four"><div><h3>Talent pool diprioritaskan</h3><p>Saat HC membuka lowongan, sistem lebih dulu menyarankan kandidat talent pool yang memenuhi syarat dan sudah setuju datanya disimpan. HC menanyakan minat mereka sebelum mencari pelamar baru.</p></div><div><h3>Pembeda: cocokkan lintas unit</h3><p>Pelamar yang belum sesuai di satu lowongan langsung dicek ke lowongan unit lain, dengan alasan yang bisa dibaca HC.</p></div><div><h3>Aturan proses</h3><p>Psikotes berlaku 3 hari, reminder H-1, lamaran ganda dicegah lewat email.</p></div><div><h3>Risiko dan cadangan</h3><p>CV tidak terbaca: isi manual. Job portal tanpa API: unggah massal. Tes terputus atau gambar tidak muncul: lapor dan buka ulang dari soal terakhir.</p></div><div><h3>Komponen biaya</h3><p>Server, layanan CV parser, alat psikotes, pesan WhatsApp, dan waktu tim. Nilainya dihitung setelah ada penawaran vendor.</p></div></div></div></section>
+<section class="section white" id="stack"><div class="container"><div class="section-head"><h2>Bahasa pengembangan dan target penyelesaian</h2><p class="lead">Modul inti dibangun sendiri, sedangkan psikotes dan WhatsApp memakai layanan penyedia.</p></div>
+<div class="four"><div><h3>PHP (Laravel)</h3><p>Aplikasi inti, API, hak akses, antrean undangan. Cepat dibangun dan sudah saya pakai di proyek sebelumnya.</p></div><div><h3>JavaScript (Vue.js)</h3><p>Portal pelamar dan dashboard recruiter.</p></div><div><h3>Python</h3><p>Layanan pembacaan CV.</p></div><div><h3>PostgreSQL dan Redis</h3><p>Data kandidat serta antrean email dan WhatsApp.</p></div></div>
+<h3 style="margin-top:28px">Target 3 sampai 6 bulan</h3><p>Bulan 3: versi awal (portal, matching, undangan). Bulan 4: pilot di satu unit. Bulan 5 sampai 6: perbaikan dan perluasan. Asumsi tim: 2 developer, 1 QA paruh waktu, dan 1 penanggung jawab dari HC. Jika developer hanya satu, targetkan 6 bulan dengan cakupan awal yang lebih kecil.</p></div></section>
+<section class="section white" id="roadmap">
+      <div class="container">
+        <div class="section-head"><div class="kicker">08 / Implementation roadmap</div><h2>Implementasi bertahap, dimulai dari pilot project</h2><p class="lead">Penerapan bertahap membantu perusahaan menguji kesesuaian solusi, mengendalikan risiko integrasi, dan mengukur manfaat sebelum diperluas ke seluruh unit bisnis.</p></div>
+        <div class="roadmap">
+          <article class="roadmap-item"><div class="phase">Phase 01, bulan 1</div><h3>Assessment & Design</h3><p>Pemetaan proses, kebutuhan tiap unit bisnis, baseline KPI, dan requirement sistem.</p></article>
+          <article class="roadmap-item"><div class="phase">Phase 02, bulan 2</div><h3>Core System</h3><p>Konfigurasi ATS, database kandidat, struktur lowongan, dan integrasi channel awal.</p></article>
+          <article class="roadmap-item"><div class="phase">Phase 03, bulan 3</div><h3>Workflow Automation</h3><p>Integrasi CV parser, psikotes, notifikasi, reminder, dan alur evaluasi.</p></article>
+          <article class="roadmap-item"><div class="phase">Phase 04, bulan 4</div><h3>Dashboard & Pilot</h3><p>Dashboard HC, uji coba pada unit terpilih, pelatihan, dan evaluasi hasil.</p></article>
+          <article class="roadmap-item"><div class="phase">Phase 05, bulan 5–6</div><h3>Optimization & Rollout</h3><p>Perbaikan berdasarkan hasil pilot dan perluasan implementasi secara bertahap.</p></article>
+        </div>
+        <p class="note">Durasi di atas adalah estimasi awal. Durasi dan urutan detail ditetapkan setelah assessment kesiapan sistem, kompleksitas integrasi, dan ketersediaan vendor.</p>
+      </div>
+    </section>
+
+    <section class="section" id="benefits">
+      <div class="container">
+        <div class="section-head"><div class="kicker">09 / Expected benefits & KPI</div><h2>Keberhasilan diukur dari dampak proses</h2><p class="lead">Target angka perlu ditetapkan setelah baseline kondisi saat ini diukur. Berikut indikator yang dapat digunakan untuk mengevaluasi hasil implementasi.</p></div>
+        <div class="grid grid-4">
+          <div class="kpi"><strong>Screening time</strong><span>Waktu dari CV diterima hingga hasil screening awal.</span></div>
+          <div class="kpi"><strong>Test completion</strong><span>Persentase kandidat yang menyelesaikan psikotes.</span></div>
+          <div class="kpi"><strong>Time to hire</strong><span>Durasi dari pembukaan kebutuhan hingga kandidat diterima.</span></div>
+          <div class="kpi"><strong>Source effectiveness</strong><span>Konversi kandidat berkualitas dari tiap channel.</span></div>
+          <div class="kpi"><strong>Automation rate</strong><span>Proporsi aktivitas administratif yang berjalan otomatis.</span></div>
+          <div class="kpi"><strong>Data completeness</strong><span>Kelengkapan profil dan dokumen kandidat.</span></div>
+          <div class="kpi"><strong>Interview conversion</strong><span>Rasio kandidat dari tahap sebelumnya ke wawancara.</span></div>
+          <div class="kpi"><strong>Recruiter workload</strong><span>Waktu administratif recruiter per lowongan.</span></div>
+        </div>
+        <div class="callout"><strong>Contoh target pilot:</strong> mengurangi waktu screening administratif minimal 50% dan memastikan status psikotes seluruh kandidat terlacak di sistem. Angka ini merupakan target awal untuk diuji, bukan kondisi atau capaian aktual Indoprima Group.</div>
+      </div>
+    </section>
+
+    <section class="section white" id="prototype">
+      <div class="container">
+        <div class="prototype-banner">
+          <div><div class="eyebrow">Next step · Interactive demonstration</div><h2>Explore the recruitment system</h2><p>Mini prototype ini memperlihatkan simulasi portal pelamar, dashboard recruiter, pengelolaan kandidat, hasil matching, monitoring psikotes, dan proses undangan wawancara.</p></div>
+          <a class="btn btn-primary" href="prototype.html">Buka Mini Prototype <span>↗</span></a>
+        </div>
+        <p class="note">Prototype menggunakan data simulasi dan tidak terhubung dengan sistem rekrutmen, email, WhatsApp, atau database perusahaan yang sebenarnya.</p>
+      </div>
+    </section>
+
+    <section class="section" id="references">
+      <div class="container">
+        <div class="section-head"><div class="kicker">10 / References</div><h2>Referensi awal</h2><p class="lead">Sumber berikut dapat digunakan untuk pendalaman praktik ATS, assessment, analitik, dan tata kelola data.</p></div>
+        <ol class="sources">
+          <li><a href="https://www.cipd.org/en/knowledge/factsheets/selection-factsheet/" target="_blank" rel="noopener">CIPD – Selection methods</a>. Panduan umum mengenai metode seleksi kandidat.</li>
+          <li><a href="https://www.apa.org/ed/accreditation/personnel-selection-procedures.pdf" target="_blank" rel="noopener">Society for Industrial and Organizational Psychology – Principles for the Validation and Use of Personnel Selection Procedures</a>. Referensi validitas dan penggunaan prosedur seleksi.</li>
+          <li><a href="https://www.shl.com/" target="_blank" rel="noopener">SHL</a>. Referensi penyedia talent assessment dan psikometri.</li>
+          <li><a href="https://www.zoho.com/recruit/" target="_blank" rel="noopener">Zoho Recruit</a>. Referensi solusi applicant tracking dan recruitment management.</li>
+          <li><a href="https://www.affinda.com/" target="_blank" rel="noopener">Affinda</a>. Referensi teknologi document dan resume parsing.</li>
+          <li><a href="https://business.whatsapp.com/" target="_blank" rel="noopener">WhatsApp Business Platform</a>. Referensi kanal komunikasi bisnis melalui WhatsApp.</li>
+          <li><a href="https://www.microsoft.com/en-us/power-platform/products/power-bi" target="_blank" rel="noopener">Microsoft Power BI</a>. Referensi business intelligence dan dashboard.</li>
+          <li><a href="https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022" target="_blank" rel="noopener">Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi</a>.</li>
+        </ol>
+        <p class="note">Dokumen studi kasus HC Digitalization Indoprima Group menjadi dasar identifikasi kebutuhan dan ruang lingkup solusi. Referensi eksternal digunakan sebagai bahan pengembangan konsep dan perlu diverifikasi kembali pada tahap pemilihan vendor.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><span>HC DIGITALIZATION · RECRUITMENT PROCESS AUTOMATION</span><span><b>Sofyan Rizki Afandy</b> · Studi kasus seleksi HC Digitalization, Indoprima Group, Desember 2026</span></div></footer>
+<div id="bar"></div><script>
+const g=id=>document.getElementById(id),bs=[...document.querySelectorAll('.sim button')];
+function sim(){const y=+g('sExp').value;g('sY').textContent=y;const m=bs.filter(b=>b.getAttribute('aria-pressed')!=='true').map(b=>b.textContent);if(y<2)m.push('pengalaman 2 tahun');
+const s=m.length?['CV dibaca, pelamar memeriksa profil','Belum memenuhi: '+m.join(', '),'Dengan persetujuan, masuk talent pool','HC bisa mencarinya saat ada lowongan yang cocok']:['CV dibaca, pelamar memeriksa profil','Memenuhi syarat minimum','Undangan psikotes lewat email dan WhatsApp','Hasil ditinjau assessor','Recruiter menerima notifikasi untuk undang wawancara'];
+g('go').href='prototype.html#exp='+y+'&skills='+encodeURIComponent(bs.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent).join(', '));
+g('sPath').innerHTML=s.map(t=>'<li class="'+(m.length?'w':'')+'">'+t+'</li>').join('')}
+g('sExp').oninput=sim;bs.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');sim()});sim();
+const links=[...document.querySelectorAll('.nav a[href^="#"]')];
+addEventListener('scroll',()=>{const h=document.documentElement;g('bar').style.width=h.scrollTop/(h.scrollHeight-h.clientHeight)*100+'%';links.forEach(a=>{const r=document.querySelector(a.hash).getBoundingClientRect();a.classList.toggle('on',r.top<200&&r.bottom>200)})},{passive:true});
+</script><script>
+const F=[['Buka lowongan','Unit bisnis mengajukan; HC menyetujui dan mengisi syarat minimum.'],['Lamar','Pelamar unggah CV, memeriksa hasil bacaan, lalu mengirim.'],['Matching','Sistem mengecek syarat wajib. Yang belum sesuai dicek ke lowongan lain atau masuk talent pool.'],['Psikotes','Undangan email dan WhatsApp otomatis; recruiter memantau status.'],['Evaluasi','Assessor meninjau hasil, lalu meloloskan.'],['Wawancara','Recruiter menerima notifikasi, menjadwalkan, kandidat mengonfirmasi.']];
+const st=document.getElementById('st'),pick=i=>{[...st.children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i));document.getElementById('dt').textContent=F[i][1]};
+F.forEach((f,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+f[0];b.onclick=()=>pick(i);st.append(b)});pick(0);
+</script></body>
+</html>
